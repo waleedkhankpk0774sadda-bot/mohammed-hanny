@@ -220,17 +220,19 @@
   function details(item) {
     var rows = [];
 
-    if (has(item.goal)) {
-      rows.push(['Goal', item.goal]);
-    }
+    /* Arabic pages use the *_ar text when it is filled in */
+    var pick = function (key) {
+      return (AR && has(item[key + '_ar'])) ? item[key + '_ar'] : item[key];
+    };
 
-    if (has(item.timePeriod)) {
-      rows.push(['Time period', item.timePeriod]);
-    }
-
-    if (has(item.measurableResult)) {
-      rows.push(['Result', item.measurableResult]);
-    }
+    [
+      ['goal', T('Goal', 'الهدف')],
+      ['timePeriod', T('Duration', 'المدة')],
+      ['measurableResult', T('Main result', 'النتيجة الرئيسية')]
+    ].forEach(function (field) {
+      var value = pick(field[0]);
+      if (has(value)) rows.push([field[1], value]);
+    });
 
     var wrap = document.createDocumentFragment();
 
@@ -250,7 +252,7 @@
       item.permissionConfirmed === true
     ) {
       wrap.appendChild(
-        el('p', 'results-quote', '\u201C' + item.quote + '\u201D')
+        el('p', 'results-quote', '\u201C' + pick('quote') + '\u201D')
       );
     }
 
@@ -388,6 +390,8 @@
       }
 
       li.appendChild(btn);
+
+      if (GRID) li.appendChild(details(item));
 
       track.appendChild(li);
 

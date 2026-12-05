@@ -1,6 +1,7 @@
 {
   "_notes": [
     "Data for the Real Client Results section (js/results.js). Edit this file to add, hide or change results. No code changes needed.",
+    "On the Results page each card shows timePeriod (Duration), measurableResult (Main result) and quote (testimonial). For Arabic text add timePeriod_ar, measurableResult_ar and quote_ar.",
     "Only fields that are filled in are shown on the site. Leave goal, timePeriod, measurableResult and quote as null unless the client supplies them. Never fill gaps.",
     "A quote is shown only if quote is filled AND permissionConfirmed is true.",
     "Set show to false to hide one result without deleting it.",

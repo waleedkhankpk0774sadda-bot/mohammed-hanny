@@ -38,6 +38,8 @@
 @media (hover: hover) { .results-grid .results-open:hover { transform: translateY(-5px); border-color: var(--border-highlight); box-shadow: 0 24px 50px -22px rgba(0,0,0,.8), 0 0 0 1px rgba(112,89,171,.35); } }
 .result-backing { max-width: 1040px; margin-inline: auto; }
 .results-page .results-note { margin-top: var(--space-lg); }
+.section.results-page { padding-bottom: var(--space-lg); }
+html[dir="rtl"] .authority-item strong { text-wrap: balance; line-height: 1.35; }
 .results-cta .btn + .btn { margin-inline-start: 0; }
 
 /* ---- Simpler, lighter reveals (no per-word animation outside headings) ---- */
