@@ -10,9 +10,9 @@ NUM = "971524462082"; IG = "https://www.instagram.com/mohamedhany_pro"
 EN_MSG = {"orientation": "Hi Coach Mohamed, I\u2019d like to book my free orientation session for 1:1 Personal Training in Dubai.",
           "online": "Hi Coach Mohamed, I\u2019m interested in Online Coaching and would like to know how to get started.",
           "packages": "Hi Coach Mohamed, I\u2019d like to know more about your coaching packages."}
-AR_MSG = {"orientation": "مرحباً كوتش محمد، أرغب في حجز جلسة التعريف المجانية للتدريب الشخصي 1:1 في دبي.",
-          "online": "مرحباً كوتش محمد، أرغب في التدريب أونلاين وأريد معرفة كيفية البدء.",
-          "packages": "مرحباً كوتش محمد، أرغب في معرفة المزيد عن باقات التدريب لديك."}
+AR_MSG = {"orientation": "مرحبًا كوتش محمد، أرغب في حجز جلسة التعريف المجانية للتدريب الشخصي 1:1 في دبي.",
+          "online": "مرحبًا كوتش محمد، أرغب في التدريب أونلاين وأريد معرفة كيفية البدء.",
+          "packages": "مرحبًا كوتش محمد، أرغب في معرفة المزيد عن باقات التدريب التي تقدّمها."}
 EN_PAGES = ['index.html'] + ['pages/' + f for f in sorted(os.listdir('pages')) if f.endswith('.html')]
 AR_PAGES = ['ar/' + f for f in sorted(os.listdir('ar'))] if os.path.isdir('ar') else []
 problems = []; notes = []

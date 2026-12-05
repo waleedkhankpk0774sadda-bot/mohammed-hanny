@@ -12,7 +12,7 @@ var T = function (a, b) { return (window.PWP_T || function (x) { return x; })(a,
     var timer = null, duration = 6000;
     if (pause) {
       pause.setAttribute('role','button'); pause.setAttribute('tabindex','0');
-      pause.textContent = paused ? T('Paused','متوقف') : T('Pause','إيقاف');
+      pause.textContent = paused ? T('Paused','متوقف مؤقتًا') : T('Pause','إيقاف');
       pause.setAttribute('aria-label', paused ? T('Resume slideshow','استئناف العرض') : T('Pause slideshow','إيقاف العرض'));
     }
     function paintProgress() {
@@ -48,7 +48,7 @@ var T = function (a, b) { return (window.PWP_T || function (x) { return x; })(a,
     if (next) next.addEventListener('click', function () { show(index + 1); start(); });
     function toggle() {
       paused = !paused;
-      if (pause) { pause.textContent = paused ? T('Paused','متوقف') : T('Pause','إيقاف'); pause.setAttribute('aria-label', paused ? T('Resume slideshow','استئناف العرض') : T('Pause slideshow','إيقاف العرض')); }
+      if (pause) { pause.textContent = paused ? T('Paused','متوقف مؤقتًا') : T('Pause','إيقاف'); pause.setAttribute('aria-label', paused ? T('Resume slideshow','استئناف العرض') : T('Pause slideshow','إيقاف العرض')); }
       if (paused) stop(); else start();
       paintProgress();
     }
