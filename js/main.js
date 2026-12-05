@@ -172,31 +172,48 @@ function initFAQAccordion() {
   const items = document.querySelectorAll('.faq-item');
   if (!items.length) return;
 
+  const header = document.querySelector('.site-header');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+
+  const setOpen = (item, open) => {
+    item.classList.toggle('active', open);
+    const btn = item.querySelector('.faq-question-btn');
+    if (btn) btn.setAttribute('aria-expanded', String(open));
+  };
+
+  const stopHolding = () => cancelAnimationFrame(frame);
+  ['wheel', 'touchstart'].forEach(type => window.addEventListener(type, stopHolding, { passive: true }));
+
+  // When a folder above closes, don't let the clicked question slide up under the sticky header.
+  const keepVisible = (btn, startTop) => {
+    stopHolding();
+    const end = performance.now() + (reduceMotion.matches ? 50 : 800);
+    const step = (now) => {
+      const limit = Math.min(startTop, (header ? header.getBoundingClientRect().bottom : 0) + 12);
+      const diff = btn.getBoundingClientRect().top - limit;
+      if (diff < -1) window.scrollBy({ top: diff, behavior: 'instant' });
+      if (now < end) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  };
+
   items.forEach(item => {
     const btn = item.querySelector('.faq-question-btn');
-    const answer = item.querySelector('.faq-answer');
-
-    if (!btn || !answer) return;
+    if (!btn) return;
 
     btn.addEventListener('click', () => {
-      const isActive = item.classList.contains('active');
+      const open = !item.classList.contains('active');
+      const startTop = btn.getBoundingClientRect().top;
+      items.forEach(other => { if (other !== item) setOpen(other, false); });   // one folder open at a time
+      setOpen(item, open);
+      keepVisible(btn, startTop);
+    });
 
-      // Close all others
-      items.forEach(other => {
-        if (other !== item) {
-          other.classList.remove('active');
-          const otherAns = other.querySelector('.faq-answer');
-          if (otherAns) otherAns.style.maxHeight = null;
-        }
-      });
-
-      if (!isActive) {
-        item.classList.add('active');
-        answer.style.maxHeight = answer.scrollHeight + 'px';
-      } else {
-        item.classList.remove('active');
-        answer.style.maxHeight = null;
-      }
+    item.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !item.classList.contains('active')) return;
+      setOpen(item, false);
+      btn.focus();
     });
   });
 }
