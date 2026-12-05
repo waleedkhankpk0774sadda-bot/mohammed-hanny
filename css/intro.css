@@ -1,0 +1,27 @@
+/* ===================================================================
+   LOGO INTRO (home page only, plays once per visit)
+   Dark screen -> wordmark letters converge into a small stacked logo ->
+   a window opens from the centre and grows to the full screen, revealing
+   the live hero -> the menu fades in.
+   Change the colour here (keep it equal to the page background):
+   =================================================================== */
+:root { --intro-bg: #080C15; }
+.intro { display: none; }
+html.intro-on { overflow: hidden; }
+html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 9999; cursor: pointer; touch-action: none; pointer-events: auto; }
+/* four edge panels = the dark screen around the window */
+.intro-panel { z-index: 1; position: absolute; background: var(--intro-bg); will-change: transform; }
+.intro-panel.p-top    { left: 0; right: 0; top: 0;    height: 50.5%; transform-origin: 50% 0;    transform: scaleY(1); }
+.intro-panel.p-bottom { left: 0; right: 0; bottom: 0; height: 50.5%; transform-origin: 50% 100%; transform: scaleY(1); }
+.intro-panel.p-left   { top: 0; bottom: 0; left: 0;   width: 50.5%;  transform-origin: 0 50%;    transform: scaleX(1); }
+.intro-panel.p-right  { top: 0; bottom: 0; right: 0;  width: 50.5%;  transform-origin: 100% 50%; transform: scaleX(1); }
+.intro-mark { z-index: 2; position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; pointer-events: none; direction: ltr; }
+.intro-word { display: flex; flex-direction: column; align-items: center; gap: .55em; font-family: 'Poppins', var(--font-heading, sans-serif); font-weight: 500; font-size: clamp(.8rem, 2.2vw, 1.25rem); letter-spacing: .3em; text-transform: uppercase; line-height: 1; }
+.iw-line { display: flex; justify-content: center; margin-right: -.3em; }
+.iw-line b { font-weight: inherit; display: inline-block; opacity: 0; will-change: transform, opacity; }
+.iw-l1 { color: #F2DDC0; } .iw-l2 { color: #5CD6CC; } .iw-l3 { color: #F0997B; }
+.intro-by { font-family: 'Poppins', var(--font-body, sans-serif); font-weight: 500; font-size: clamp(.6rem, 1.5vw, .78rem); letter-spacing: .08em; color: #A6A5B8; opacity: 0; }
+/* the menu fades in after the window has opened */
+html.intro-on .site-header { opacity: 0; }
+html.intro-done .site-header { animation: introHeader .7s ease both; }
+@keyframes introHeader { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }

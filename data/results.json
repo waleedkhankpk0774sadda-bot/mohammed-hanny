@@ -1,0 +1,108 @@
+{
+  "_notes": [
+    "Data for the Real Client Results section (js/results.js). Edit this file to add, hide or change results. No code changes needed.",
+    "Only fields that are filled in are shown on the site. Leave goal, timePeriod, measurableResult and quote as null unless the client supplies them. Never fill gaps.",
+    "A quote is shown only if quote is filled AND permissionConfirmed is true.",
+    "Set show to false to hide one result without deleting it.",
+    "image.base is the path without the size suffix. The site loads <base>-640.webp, <base>-1100.webp and <base>-1100.jpg.",
+    "These five graphics are supplied by the client as finished before-and-after designs, so beforeImage and afterImage are null (one combined image).",
+    "facesVisible is for internal checking only and is not shown on the site."
+  ],
+  "items": [
+    {
+      "id": "result-01",
+      "show": true,
+      "image": {
+        "base": "assets/results/result-01",
+        "width": 1100,
+        "height": 1100
+      },
+      "alt": "Before and after photos of a male client side by side, from an Online Coaching transformation graphic",
+      "beforeImage": null,
+      "afterImage": null,
+      "goal": null,
+      "timePeriod": null,
+      "measurableResult": null,
+      "quote": null,
+      "permissionConfirmed": false,
+      "facesVisible": true,
+      "alt_ar": "صورتان قبل وبعد لعميل بجانب بعضهما، من تصميم تحول تدريب أونلاين"
+    },
+    {
+      "id": "result-02",
+      "show": true,
+      "image": {
+        "base": "assets/results/result-02",
+        "width": 1100,
+        "height": 1375
+      },
+      "alt": "Before and after mirror photos of a male client, from an Online Coaching transformation graphic",
+      "beforeImage": null,
+      "afterImage": null,
+      "goal": null,
+      "timePeriod": null,
+      "measurableResult": null,
+      "quote": null,
+      "permissionConfirmed": false,
+      "facesVisible": true,
+      "alt_ar": "صورتان قبل وبعد أمام المرآة لعميل، من تصميم تحول تدريب أونلاين"
+    },
+    {
+      "id": "result-03",
+      "show": true,
+      "image": {
+        "base": "assets/results/result-03",
+        "width": 1100,
+        "height": 1375
+      },
+      "alt": "Before and after front-view photos of a male client with the face hidden, from an Online Coaching transformation graphic",
+      "beforeImage": null,
+      "afterImage": null,
+      "goal": null,
+      "timePeriod": null,
+      "measurableResult": null,
+      "quote": null,
+      "permissionConfirmed": false,
+      "facesVisible": false,
+      "alt_ar": "صورتان قبل وبعد من الأمام لعميل مع إخفاء الوجه، من تصميم تحول تدريب أونلاين"
+    },
+    {
+      "id": "result-04",
+      "show": true,
+      "image": {
+        "base": "assets/results/result-04",
+        "width": 1100,
+        "height": 1375
+      },
+      "alt": "Before and after front-view photos of a male client with the face hidden, from an Online Coaching transformation graphic",
+      "beforeImage": null,
+      "afterImage": null,
+      "goal": null,
+      "timePeriod": null,
+      "measurableResult": null,
+      "quote": null,
+      "permissionConfirmed": false,
+      "facesVisible": false,
+      "alt_ar": "صورتان قبل وبعد من الأمام لعميل مع إخفاء الوجه، من تصميم تحول تدريب أونلاين"
+    },
+    {
+      "id": "result-05",
+      "show": true,
+      "image": {
+        "base": "assets/results/result-05",
+        "width": 1100,
+        "height": 1375
+      },
+      "alt": "Before and after photos of a female client with the face covered, from an Online Coaching transformation graphic",
+      "beforeImage": null,
+      "afterImage": null,
+      "goal": null,
+      "timePeriod": null,
+      "measurableResult": null,
+      "quote": null,
+      "permissionConfirmed": false,
+      "facesVisible": false,
+      "alt_ar": "صورتان قبل وبعد لعميلة مع تغطية الوجه، من تصميم تحول تدريب أونلاين"
+    }
+  ]
+}

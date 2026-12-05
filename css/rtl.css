@@ -1,0 +1,59 @@
+/* ===================================================================
+   ARABIC / RIGHT-TO-LEFT  (applies to every page under /ar/ : <html lang="ar" dir="rtl">)
+   Same design, mirrored. Cairo is self-hosted (assets/fonts).
+   =================================================================== */
+@font-face { font-family: 'Cairo PWP'; font-style: normal; font-weight: 200 1000; font-display: swap;
+  src: url('../assets/fonts/cairo-arabic-wght-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+0609, U+060C, U+061B, U+061F, U+066A-066D; }
+@font-face { font-family: 'Cairo PWP'; font-style: normal; font-weight: 200 1000; font-display: swap;
+  src: url('../assets/fonts/cairo-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+html[lang="ar"] {
+  --font-display: 'Cairo PWP', 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+  --font-heading: 'Cairo PWP', 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+  --font-label: 'Cairo PWP', 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+  --font-body: 'Cairo PWP', 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+  --font-mono: 'Cairo PWP', 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+  --font-serif: 'Cairo PWP', 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+  --font-script: 'Cairo PWP', 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+html[lang="ar"] body { font-family: var(--font-body); line-height: 1.75; }
+/* Arabic letters must stay joined: no tracking, no forced capitals */
+html[lang="ar"] main *, html[lang="ar"] .site-footer *, html[lang="ar"] .nav-link, html[lang="ar"] .mobile-nav-link, html[lang="ar"] .btn, html[lang="ar"] .lang-switch, html[lang="ar"] .chooser * {
+  letter-spacing: 0 !important; text-transform: none !important; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4, html[lang="ar"] .heading-display, html[lang="ar"] .heading-section {
+  font-family: var(--font-display); font-weight: 800; line-height: 1.22; }
+html[lang="ar"] .hero-title { line-height: 1.18; }
+html[lang="ar"] .hero-title .script, html[lang="ar"] .text-gradient-brand { font-family: var(--font-display); font-style: normal; font-weight: 800; padding-inline: .06em; }
+html[lang="ar"] .btn, html[lang="ar"] .nav-link, html[lang="ar"] .badge-tag, html[lang="ar"] .eyebrow-mono, html[lang="ar"] .pillar-number { font-family: var(--font-body); font-weight: 700; }
+html[lang="ar"] .nav-link { font-size: 1rem; }
+@media (min-width: 1180px) and (max-width: 1399px) { html[lang="ar"] .desktop-nav .nav-link { font-size: .92rem; } }
+html[lang="ar"] p, html[lang="ar"] li { line-height: 1.85; }
+
+/* Latin brand pieces stay left-to-right */
+.brand-link, .brand-text, .footer-logo, .btn-app, .intro-mark, .phone-mockup-frame, [dir="ltr"] { direction: ltr; }
+html[lang="ar"] .brand-link { direction: ltr; }
+html[lang="ar"] .btn-app { text-align: left; }
+
+/* Mirrored arrows and chevrons */
+html[dir="rtl"] .btn svg, html[dir="rtl"] .mobile-nav-link span, html[dir="rtl"] .band-more span, html[dir="rtl"] .hero-secondary span { transform: scaleX(-1); display: inline-block; }
+html[dir="rtl"] .nav-link.active::after { left: 12px; right: 12px; }
+
+/* Text blocks that were pinned to the left */
+html[dir="rtl"] .coach-feature-grid .title-item, html[dir="rtl"] .coach-feature-grid .benefit-item { text-align: right; }
+html[dir="rtl"] .faq-question-btn { text-align: right; }
+
+/* Carousels keep their own left/right logic; only the text inside them is mirrored */
+html[dir="rtl"] .results-stage, html[dir="rtl"] .results-nav, html[dir="rtl"] .slideshow-container .slides-wrapper { direction: ltr; }
+html[dir="rtl"] .slide-caption { direction: rtl; text-align: right; }
+html[dir="rtl"] .slideshow-container { direction: ltr; }
+
+/* Header: the brand sits on the right, actions on the left */
+html[dir="rtl"] .header-actions { flex-direction: row-reverse; }
+html[dir="rtl"] .mobile-drawer-header { flex-direction: row; }
+html[dir="rtl"] .mobile-nav-link { text-align: right; }
+html[dir="rtl"] .scroll-progress { transform-origin: 100% 50%; }
+html[dir="rtl"] .section-header, html[dir="rtl"] .hero-copy-inner { text-align: center; }
+html[dir="rtl"] .footer-brand p, html[dir="rtl"] .footer-links { text-align: right; }
+@media (max-width: 860px) { html[dir="rtl"] .footer-grid { text-align: center; } html[dir="rtl"] .footer-brand p, html[dir="rtl"] .footer-links { text-align: center; } }
